@@ -120,13 +120,14 @@ def bump_plugin_patch_version() -> str:
         raise SystemExit("Could not update pdfx version")
     PDFX_VERSION.write_text(init_source, encoding="utf-8")
 
+    # The launcher test now reads pdfx.__version__ itself, so a hard-coded
+    # "pdfx X.Y.Z" string is optional. Rewrite it only when one is present.
     test_source = PDFX_VERSION_TEST.read_text(encoding="utf-8")
     test_source, replacements = re.subn(
         r'pdfx \d+\.\d+\.\d+', f"pdfx {updated}", test_source, count=1
     )
-    if replacements != 1:
-        raise SystemExit("Could not update pdfx version test")
-    PDFX_VERSION_TEST.write_text(test_source, encoding="utf-8")
+    if replacements == 1:
+        PDFX_VERSION_TEST.write_text(test_source, encoding="utf-8")
     return updated
 
 
