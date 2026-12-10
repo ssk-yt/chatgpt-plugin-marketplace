@@ -190,7 +190,7 @@ class MediaTests(unittest.TestCase):
                 rects, error = doc.resolve_source_id(span.source_id)
                 self.assertIsNone(error)
                 anchors.append({"id": span.id, "page": span.page, "rects": rects})
-            rendered = write(directory, blocks, anchors, viewer="pdfjs").read_text()
+            rendered = write(directory, blocks, anchors, viewer="pdfjs").read_text(encoding="utf-8")
         self.assertEqual(rendered.count('class="page-surface pdfjs-surface"'), 1)
         self.assertEqual(rendered.count('class="media-crop pdfjs-crop"'), 1)
         self.assertEqual(rendered.count('class="hl"'), 2)
@@ -218,7 +218,7 @@ class MediaTests(unittest.TestCase):
                 {"id": spans[0].id, "page": 0, "rects": [[10, 10, 20, 3]]},
                 {"id": spans[1].id, "page": 0, "rects": [[10, 40, 20, 3]]},
             ]
-            rendered = write(directory, blocks, anchors, viewer="pdfjs").read_text()
+            rendered = write(directory, blocks, anchors, viewer="pdfjs").read_text(encoding="utf-8")
         self.assertEqual(rendered.count('id="pdf-source-data"'), 1)
         self.assertEqual(rendered.count('id="pdfjs-main-gzip"'), 1)
         self.assertEqual(rendered.count('id="pdfjs-worker-gzip"'), 1)
@@ -280,7 +280,7 @@ class MediaTests(unittest.TestCase):
             Image.new("RGB", (100, 100), "white").save(pages / "p01.png")
             (Path(directory) / "out").mkdir()
             rendered = write(directory, blocks, [{"id": spans[0].id, "page": 0,
-                                                 "rects": [[10, 10, 60, 70]]}]).read_text()
+                                                 "rects": [[10, 10, 60, 70]]}]).read_text(encoding="utf-8")
         self.assertIn('class="media-card media-table"', rendered)
         self.assertEqual(rendered.count("data:image/"), 1)
         self.assertIn('class="media-crop page-image-0" role="img"', rendered)
