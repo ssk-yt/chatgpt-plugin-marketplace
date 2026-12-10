@@ -29,10 +29,11 @@ stricter Thesis Summarizer rules.
 
 The complete MIT-licensed upstream skill is vendored under
 `skills/thesis-summarizer/vendor/yomiyasu/`. A daily GitHub Actions job checks
-the latest `nanaism/yomiyasu` release and opens or updates a synchronization
-pull request when it changes. Merging that reviewed PR publishes the new rules
-and linter with an automatically incremented plugin patch version; no network
-access is needed while generating an explainer.
+the latest `nanaism/yomiyasu` release. When it changes, the job vendors it,
+runs the marketplace validation and the pdfx test suite, and commits the update
+straight to `main` with an automatically incremented plugin patch version. If
+any check fails, nothing is pushed. No network access is needed while
+generating an explainer.
 
 ## Install in Claude Code
 
