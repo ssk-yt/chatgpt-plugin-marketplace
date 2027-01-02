@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/nanaism/yomiyasu",
-  "release": "v1.1.1",
-  "commit": "373356eb874af5184962c88e925ea7eb58450318",
+  "release": "v3.6.1",
+  "commit": "c39bffbcac7461f8d93c4f7c0c379d691ad947bc",
   "update_policy": "Synced by .github/workflows/sync-yomiyasu.yml"
 }
